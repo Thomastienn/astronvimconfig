@@ -252,7 +252,13 @@ local function run_java(additional_cmds, extra_args, callback)
     local file_dir = vim.fn.expand("%:p:h")
     local source_root = vim.fn.fnamemodify(file_dir, ":h")
     local package_folder = vim.fn.expand("%:p:h:t")
-    local package_and_class = package_folder .. "." .. vim.fn.expand("%:t:r")  -- testjava.a
+    local source = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n")
+    source = source:gsub("/%*.-%*/", ""):gsub("//[^\n]*", "")
+    local package_name = source:match("^%s*package%s+([%w_.$]+)%s*;")
+    local package_and_class = vim.fn.expand("%:t:r")
+    if package_name then
+        package_and_class = package_name .. "." .. package_and_class
+    end
 
     local compile_cmd = 'cd "' .. source_root .. '" && javac -d build $(find "' .. package_folder .. '" -name "*.java")'
     local run_c = 'java -cp build ' .. package_and_class
