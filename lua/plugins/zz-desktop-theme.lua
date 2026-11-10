@@ -1,0 +1,1 @@
+/home/thomas/thomas_config/themes/nvim.lua
