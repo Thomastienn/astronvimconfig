@@ -57,6 +57,24 @@ return {
             end,
             desc = "Open directory in file explorer",
           },
+          ["I"] = {
+            function(state)
+              local path = state.tree:get_node().path
+              vim.notify("Calculating size of " .. path .. " ...")
+              -- async: du on big trees can take seconds
+              vim.system({ "du", "-sh", path }, { text = true }, function(out)
+                local size = out.stdout:match("^(%S+)")
+                vim.schedule(function()
+                  if size then
+                    vim.notify(path .. ": " .. size)
+                  else
+                    vim.notify("du failed: " .. out.stderr, vim.log.levels.ERROR)
+                  end
+                end)
+              end)
+            end,
+            desc = "Show real size (du)",
+          },
         },
       },
       commands = {
