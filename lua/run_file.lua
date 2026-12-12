@@ -526,6 +526,16 @@ local function run_haskell(additional_cmds, extra_args)
     run_cmd(cmd)
 end
 
+local function run_prolog(additional_cmds, extra_args)
+    vim.cmd "w" -- save file
+    -- Loads the file, then stays in the toplevel for queries
+    local cmd = 'swipl "' .. vim.fn.expand "%:p" .. '" -- ' .. extra_args
+    if additional_cmds ~= nil then
+        cmd = additional_cmds .. " && " .. cmd
+    end
+    run_cmd(cmd)
+end
+
 -- Find project root (example using .git as marker)
 local function find_project_root()
     local dir = vim.fn.getcwd()
@@ -614,6 +624,8 @@ local function actual_run(additional_cmds, extra_args, opts_params_to_run)
             run_go(additional_cmds, extra_args)
         elseif filetype == "haskell" then
             run_haskell(additional_cmds, extra_args)
+        elseif filetype == "prolog" then
+            run_prolog(additional_cmds, extra_args)
         else
             run_executable(additional_cmds, extra_args)
         end

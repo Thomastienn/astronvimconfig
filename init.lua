@@ -237,6 +237,7 @@ if vim.env.SSH_CONNECTION then
 end
 
 vim.g.python3_host_prog=vim.fn.expand("~/.virtualenvs/neovim/bin/python3")
+vim.g.filetype_pl = "prolog" -- open .pl files as Prolog instead of Perl
 
 -- Godot LSP setup
 -- init.lua
